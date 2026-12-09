@@ -28,7 +28,12 @@ def fetch_news(limit=5):
         return []
 
     params = {
-        "q": "lingkungan OR emisi OR iklim",
+        # Istilah spesifik: "lingkungan" atau "iklim" saja ikut menjaring topik lain
+        "q": (
+            '"perubahan iklim" OR emisi OR deforestasi OR "energi terbarukan" '
+            'OR "transisi energi" OR "polusi udara" OR "daur ulang" '
+            'OR "sampah plastik" OR mangrove'
+        ),
         "lang": "id",
         "country": "id",
         "max": 10,
